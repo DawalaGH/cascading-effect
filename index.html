@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cascading Effects in CSS</title>
+
+    <!-- External CSS -->
+    <link rel="stylesheet" href="styles.css" />
+
+    <!-- Internal CSS -->
+    <style>
+      /* Internal styles */
+      p {
+        color: blue; /* This will override external styles if they have equal specificity */
+        font-size: 18px;
+      }
+
+      .highlight {
+        color: green; /* Class selector overrides general p selector */
+      }
+
+      #special {
+        color: orange; /* ID selector overrides class selector */
+      }
+    </style>
+  </head>
+  <body>
+    <h1>CSS Cascading Effects Demo</h1>
+
+    <!-- Inline styles -->
+    <p style="color: red">
+      This text has inline style (highest priority in normal flow).
+    </p>
+
+    <p>This paragraph will use internal CSS color (blue).</p>
+
+    <p class="highlight">
+      This paragraph uses a class, overriding the general p color.
+    </p>
+
+    <p id="special">This paragraph uses an ID, overriding the class color.</p>
+
+    <p class="highlight" style="color: purple">
+      This one has both a class and inline style, but inline wins.
+    </p>
+  </body>
+</html>
